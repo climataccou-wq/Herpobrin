@@ -5,7 +5,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o herpobril-src.zip
+      - run: |
+          ls -la
+          z=$(ls *src*.zip 2>/dev/null | head -n 1)
+          if [ -z "$z" ]; then echo "Нет архива herpobril-src.zip в корне репозитория"; exit 1; fi
+          unzip -o "$z"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
